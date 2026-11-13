@@ -42,6 +42,9 @@ export class DashboardComponent {
           icon: 'error',
           title: 'Error',
           text: error.message || 'No posts found.',
+          background: '#2A201B',
+          color: '#E8D5B5',
+          confirmButtonColor: '#D4A76A',
         });
       },
     });
@@ -64,8 +67,12 @@ export class DashboardComponent {
     console.log('Post to edit:', post, 'Type:', this.type());
   }
 
-  PostUpdate(updatedPost: IPost) {
+  PutPostData(updatedPost: IPost) {
+    if (this.type() === 'add') {
+      this.blogPosts.update((posts) => [updatedPost, ...posts]);
+    }else if (this.type() === 'edit') {
     this.blogPosts.update((posts) => posts.map((p) => (p.id === updatedPost.id ? updatedPost : p)));
+    }
   }
 
   openAddModal() {
@@ -79,6 +86,26 @@ export class DashboardComponent {
       updated_at: '',
       deleted_at: null,
       total: 0,
+    });
+  }
+
+  refreshPosts() {
+    this.blogService.getPosts(this.currentPage(), true).subscribe({
+      next: (posts: any) => {
+        this.blogPosts.set(posts.data);
+        this.currentPage.set(posts.current_page);
+        this.totalPages.set(posts.last_page);
+      },
+      error: (error: any) => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: error.message || 'No posts found.',
+          background: '#2A201B',
+          color: '#E8D5B5',
+          confirmButtonColor: '#D4A76A',
+        });
+      },
     });
   }
 }

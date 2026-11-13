@@ -55,70 +55,36 @@ body {
   &:hover {
     background-color: rgba(#5b9bd5, 0.1);
     color: lighten(#5b9bd5, 10%);
-    border-color: lighten(#5b9bd5, 10%);
   }
 }
 
-// ========== Modal Overrides ==========
-.modal-content {
+.blog-empty-card {
   background-color: $bg-secondary;
   border: 1px solid $border-color;
-}
-
-.modal-header {
-  border-bottom: 1px solid $border-color;
-}
-
-.modal-title {
-  color: $accent;
-}
-
-.form-control {
-  background-color: $bg-primary;
-  border: 1px solid $border-color;
-  color: $text-primary;
-
-  &:focus {
-    background-color: $bg-primary;
-    color: $text-primary;
-    border-color: $accent;
-    box-shadow: 0 0 0 3px rgba($accent, 0.15);
-  }
-
-  &::placeholder {
-    color: $text-muted;
-  }
-}
-
-.form-label {
-  color: $text-heading;
-}
-
-// ========== Pagination Custom ==========
-.page-link {
-  background-color: $bg-secondary;
-  border-color: $border-color;
-  color: $text-primary;
-  transition-duration: $transition-fast;
+  border-radius: $radius-md;
+  box-shadow: $card-shadow;
+  max-width: 550px;
+  margin: 20px auto;
+  transition-duration: $transition-normal;
 
   &:hover {
-    background-color: $bg-hover;
-    color: $accent;
-    border-color: $accent;
+    border-color: $border-accent;
   }
-}
 
-.page-item.active .page-link {
-  background-color: $accent;
-  border-color: $accent;
-  color: $bg-primary;
-}
+  .card-title {
+    color: $accent;
+    font-size: 22px;
+  }
 
-.page-item.disabled .page-link {
-  background-color: $bg-primary;
-  border-color: $border-color;
-  color: $text-muted;
-  opacity: 0.5;
+  .card-subtitle {
+    color: $text-muted;
+    font-size: 14px;
+  }
+
+  .card-text {
+    color: $text-primary;
+    font-size: 15px;
+  }
 }
 
 // ========== Scrollbar ==========

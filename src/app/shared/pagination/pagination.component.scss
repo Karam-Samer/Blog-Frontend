@@ -1,0 +1,27 @@
+@use '../../../variables' as *;
+
+.page-link {
+  background-color: $bg-secondary;
+  border-color: $border-color;
+  color: $text-primary;
+  transition-duration: $transition-fast;
+
+  &:hover {
+    background-color: $bg-hover;
+    color: $accent;
+    border-color: $accent;
+  }
+}
+
+.page-item.active .page-link {
+  background-color: $accent;
+  border-color: $accent;
+  color: $bg-primary;
+}
+
+.page-item.disabled .page-link {
+  background-color: $bg-primary;
+  border-color: $border-color;
+  color: $text-muted;
+  opacity: 0.5;
+}

@@ -11,15 +11,30 @@ export class PaginationComponent {
   totalPages = input.required<number>();
   pageChange = output<number>();
   pages: number[] = [];
+  visiblePages: number[] = [];
 
-  ngOnInit() {
+  ngOnChanges() {
     this.updatePages();
   }
 
   updatePages() {
     this.pages = [];
+    this.visiblePages = [];
+
     for (let i = 1; i <= this.totalPages(); i++) {
-      this.pages.push(i);
+      if (
+        i === 1 ||
+        i === this.totalPages() ||
+        (i >= this.currentPage() - 1 && i <= this.currentPage() + 1)
+      ) {
+        this.visiblePages.push(i);
+      }
+    }
+    for (let i = 0; i < this.visiblePages.length; i++) {
+      this.pages.push(this.visiblePages[i]);
+      if (i < this.visiblePages.length - 1 && this.visiblePages[i + 1] - this.visiblePages[i] > 1) {
+        this.pages.push(-1);
+      }
     }
     return this.pages;
   }

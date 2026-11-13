@@ -1,11 +1,10 @@
 import { Component, inject, input, output, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { BlogService } from '../../services/blog.service';
 import { IPost } from '../../interfaces/post.interface';
 import Swal from 'sweetalert2';
 
 @Component({
-  imports: [RouterLink],
+  imports: [],
   selector: 'app-post',
   styleUrl: './post.component.scss',
   templateUrl: './post.component.html',
@@ -27,8 +26,10 @@ export class PostComponent {
       text: "You won't be able to revert this!",
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      background: '#2A201B',
+      color: '#E8D5B5',
+      confirmButtonColor: '#B45454',
+      cancelButtonColor: '#6c757d',
       confirmButtonText: 'Yes, delete it!',
     }).then((result) => {
       if (result.isConfirmed) {
@@ -41,6 +42,8 @@ export class PostComponent {
               showConfirmButton: false,
               timer: 3000,
               timerProgressBar: true,
+              background: '#2A201B',
+              color: '#E8D5B5',
               didOpen: (toast) => {
                 toast.onmouseenter = Swal.stopTimer;
                 toast.onmouseleave = Swal.resumeTimer;
@@ -54,7 +57,10 @@ export class PostComponent {
             Swal.fire({
               icon: 'error',
               title: 'Error',
-              text: error.message,
+              text: error.error.message,
+              background: '#2A201B',
+              color: '#E8D5B5',
+              confirmButtonColor: '#D4A76A',
             });
           },
         });
@@ -68,8 +74,10 @@ export class PostComponent {
       text: 'Are you sure you want to restore this post?',
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      background: '#2A201B',
+      color: '#E8D5B5',
+      confirmButtonColor: '#5b9bd5',
+      cancelButtonColor: '#6c757d',
       confirmButtonText: 'Yes, restore it!',
     }).then((result) => {
       if (result.isConfirmed) {
@@ -82,6 +90,8 @@ export class PostComponent {
               showConfirmButton: false,
               timer: 3000,
               timerProgressBar: true,
+              background: '#2A201B',
+              color: '#E8D5B5',
               didOpen: (toast) => {
                 toast.onmouseenter = Swal.stopTimer;
                 toast.onmouseleave = Swal.resumeTimer;
@@ -95,7 +105,10 @@ export class PostComponent {
             Swal.fire({
               icon: 'error',
               title: 'Error',
-              text: error.message,
+              text: error.error.message,
+              background: '#2A201B',
+              color: '#E8D5B5',
+              confirmButtonColor: '#D4A76A',
             });
           },
         });
@@ -109,8 +122,10 @@ export class PostComponent {
       text: "This will permanently delete the post! You won't be able to revert this!",
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#d33',
-      cancelButtonColor: '#3085d6',
+      background: '#2A201B',
+      color: '#E8D5B5',
+      confirmButtonColor: '#B45454',
+      cancelButtonColor: '#6c757d',
       confirmButtonText: 'Yes, delete permanently!',
     }).then((result) => {
       if (result.isConfirmed) {
@@ -123,6 +138,8 @@ export class PostComponent {
               showConfirmButton: false,
               timer: 3000,
               timerProgressBar: true,
+              background: '#2A201B',
+              color: '#E8D5B5',
               didOpen: (toast) => {
                 toast.onmouseenter = Swal.stopTimer;
                 toast.onmouseleave = Swal.resumeTimer;
@@ -136,7 +153,10 @@ export class PostComponent {
             Swal.fire({
               icon: 'error',
               title: 'Error',
-              text: error.message,
+              text: error.error.message,
+              background: '#2A201B',
+              color: '#E8D5B5',
+              confirmButtonColor: '#D4A76A',
             });
           },
         });

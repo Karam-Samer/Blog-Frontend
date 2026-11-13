@@ -1,5 +1,39 @@
 @use '../../variables' as *;
 
+.modal-content {
+  background-color: $bg-secondary;
+  border: 1px solid $border-color;
+}
+
+.modal-header {
+  border-bottom: 1px solid $border-color;
+}
+
+.modal-title {
+  color: $accent;
+}
+
+.form-control {
+  background-color: $bg-primary;
+  border: 1px solid $border-color;
+  color: $text-primary;
+
+  &:focus {
+    background-color: $bg-primary;
+    color: $text-primary;
+    border-color: $accent;
+    box-shadow: 0 0 0 3px rgba($accent, 0.15);
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+.form-label {
+  color: $text-heading;
+}
+
 .blog-form-submit {
   background-color: $accent;
   width: 100%;

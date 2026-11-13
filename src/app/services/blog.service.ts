@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { FormDataModel } from '../interfaces/form-data-model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class BlogService {
-  private url = 'http://127.0.0.1:8000/api/post/';
+  private url = 'https://blog.karam-samer50.workers.dev/api/post/';
   public constructor(private http: HttpClient) {}
 
   public getPosts(page: number, withTrashed: boolean) {
@@ -28,11 +29,11 @@ export class BlogService {
     return this.http.post(this.url + `${id}/force_delete`, {});
   }
 
-  public addPost(formData: FormData) {
+  public addPost(formData: FormDataModel) {
     return this.http.post(this.url + 'add', formData);
   }
 
-  public updatePost(id: number, formData: FormData) {
+  public updatePost(id: number, formData: FormDataModel) {
     return this.http.post(this.url + `${id}/edit`, formData);
   }
 }
